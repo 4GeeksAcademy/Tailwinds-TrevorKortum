@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Rivera • Influencer Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #00d4ff;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .dashboard-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .section-header {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans">
+    <!-- NAVBAR / HEADER -->
+    <header class="border-b border-white/10 bg-zinc-900 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-6 py-5 flex items-center justify-between">
+                
+                <!-- Logo + Title -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-violet-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">📈</div>
+                    <div>
+                        <h1 class="text-2xl font-semibold tracking-[-0.5px] section-header">Alex Rivera</h1>
+                        <p class="text-xs text-zinc-400 -mt-1">Influencer Dashboard</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#" onclick="switchTab(0)" class="tab-link flex items-center gap-x-1.5 text-white active" id="tab-0">
+                        <span class="text-lg">📊</span>
+                        Overview
+                    </a>
+                    <a href="#" onclick="switchTab(1)" class="tab-link flex items-center gap-x-1.5 hover:text-white" id="tab-1">
+                        <span class="text-lg">📱</span>
+                        Platforms
+                    </a>
+                    <a href="#" onclick="switchTab(2)" class="tab-link flex items-center gap-x-1.5 hover:text-white" id="tab-2">
+                        <span class="text-lg">🛒</span>
+                        Products
+                    </a>
+                    <a href="#" onclick="switchTab(3)" class="tab-link flex items-center gap-x-1.5 hover:text-white" id="tab-3">
+                        <span class="text-lg">📅</span>
+                        Campaigns
+                    </a>
+                </nav>
+
+                <!-- Right side -->
+                <div class="flex items-center gap-x-4">
+                    <!-- Date -->
+                    <div class="hidden sm:flex items-center bg-white/5 text-white/70 text-sm font-medium px-4 h-9 rounded-3xl border border-white/10">
+                        <span id="current-date" class="flex items-center gap-x-1.5">
+                            <span>📆</span>
+                            April 1, 2026
+                        </span>
+                    </div>
+
+                    <!-- Total earnings badge -->
+                    <div class="flex items-center gap-x-2 bg-emerald-500/10 text-emerald-400 text-sm font-semibold px-5 h-9 rounded-3xl border border-emerald-400/30">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        €12,450 earned this month
+                    </div>
+
+                    <!-- Avatar -->
+                    <div class="flex items-center gap-x-2">
+                        <div class="text-right">
+                            <p class="text-sm font-semibold">Alex Rivera</p>
+                            <p class="text-[10px] text-zinc-400">1.4M followers</p>
+                        </div>
+                        <div class="w-8 h-8 bg-violet-200 rounded-2xl flex items-center justify-center text-2xl">👩‍🚀</div>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 flex items-center justify-center text-2xl">
+                        ☰
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-white/10">
+                <div class="flex flex-col gap-y-2 pt-2">
+                    <a onclick="switchTab(0)" class="tab-link-mobile px-4 py-3 rounded-3xl flex items-center gap-x-3 text-base font-medium">📊 Overview</a>
+                    <a onclick="switchTab(1)" class="tab-link-mobile px-4 py-3 rounded-3xl flex items-center gap-x-3 text-base font-medium">📱 Platforms</a>
+                    <a onclick="switchTab(2)" class="tab-link-mobile px-4 py-3 rounded-3xl flex items-center gap-x-3 text-base font-medium">🛒 Products</a>
+                    <a onclick="switchTab(3)" class="tab-link-mobile px-4 py-3 rounded-3xl flex items-center gap-x-3 text-base font-medium">📅 Campaigns</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-screen-2xl mx-auto px-6 pb-12">
+        
+        <!-- 1️⃣ TOP BLOCK: KPI CARDS -->
+        <section class="pt-8">
+            <div class="flex items-baseline justify-between mb-6">
+                <h2 class="section-header text-3xl font-semibold tracking-[-0.5px]">Key Performance Indicators</h2>
+                <div class="flex items-center text-xs uppercase font-medium text-zinc-400">
+                    <span class="px-3 py-1 bg-white/5 rounded-3xl flex items-center">
+                        Last 30 days
+                    </span>
+                    <span class="ml-2 text-emerald-400">↑ 18% vs last month</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                
+                <!-- KPI 1 -->
+                <div class="dashboard-card bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium tracking-widest text-zinc-400">TOTAL COMMISSIONS</p>
+                            <p class="text-4xl font-semibold mt-2">€12,450</p>
+                        </div>
+                        <div class="text-4xl">💰</div>
+                    </div>
+                    <div class="mt-auto pt-8 flex items-baseline gap-x-1 text-emerald-400 text-sm font-medium">
+                        +€1,890 
+                        <span class="text-zinc-400 text-xs font-normal">this month</span>
+                    </div>
+                    <div class="h-2 bg-white/10 rounded-3xl mt-3 overflow-hidden">
+                        <div class="h-2 w-[78%] bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-3xl"></div>
+                    </div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="dashboard-card bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium tracking-widest text-zinc-400">TOTAL SALES</p>
+                            <p class="text-4xl font-semibold mt-2">523</p>
+                        </div>
+                        <div class="text-4xl">🛍️</div>
+                    </div>
+                    <div class="mt-auto pt-8 flex items-baseline gap-x-1 text-emerald-400 text-sm font-medium">
+                        +84 sales
+                        <span class="text-zinc-400 text-xs font-normal">this month</span>
+                    </div>
+                    <div class="h-2 bg-white/10 rounded-3xl mt-3 overflow-hidden">
+                        <div class="h-2 w-[65%] bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-3xl"></div>
+                    </div>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="dashboard-card bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium tracking-widest text-zinc-400">CONVERSION RATE</p>
+                            <p class="text-4xl font-semibold mt-2">5.2%</p>
+                        </div>
+                        <div class="text-4xl">🎯</div>
+                    </div>
+                    <div class="mt-auto pt-8 flex items-baseline gap-x-1 text-amber-400 text-sm font-medium">
+                        +0.8%
+                        <span class="text-zinc-400 text-xs font-normal">from last month</span>
+                    </div>
+                    <div class="h-2 bg-white/10 rounded-3xl mt-3 overflow-hidden">
+                        <div class="h-2 w-[52%] bg-gradient-to-r from-amber-400 to-orange-400 rounded-3xl"></div>
+                    </div>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="dashboard-card bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium tracking-widest text-zinc-400">TOTAL REACH</p>
+                            <p class="text-4xl font-semibold mt-2">1.24M</p>
+                        </div>
+                        <div class="text-4xl">👁️</div>
+                    </div>
+                    <div class="mt-auto pt-8 flex items-baseline gap-x-1 text-cyan-400 text-sm font-medium">
+                        +214K impressions
+                    </div>
+                    <div class="h-2 bg-white/10 rounded-3xl mt-3 overflow-hidden">
+                        <div class="h-2 w-[82%] bg-gradient-to-r from-cyan-400 to-blue-400 rounded-3xl"></div>
+                    </div>
+                </div>
+
+                <!-- KPI 5 -->
+                <div class="dashboard-card bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium tracking-widest text-zinc-400">ENGAGEMENT RATE</p>
+                            <p class="text-4xl font-semibold mt-2">8.7%</p>
+                        </div>
+                        <div class="text-4xl">❤️</div>
+                    </div>
+                    <div class="mt-auto pt-8 flex items-baseline gap-x-1 text-pink-400 text-sm font-medium">
+                        +1.4% avg across platforms
+                    </div>
+                    <div class="h-2 bg-white/10 rounded-3xl mt-3 overflow-hidden">
+                        <div class="h-2 w-[71%] bg-gradient-to-r from-pink-400 to-violet-400 rounded-3xl"></div>
+                    </div>
+                </div>
+
+                <!-- KPI 6 -->
+                <div class="dashboard-card bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium tracking-widest text-zinc-400">BEST ROI PLATFORM</p>
+                            <p class="text-4xl font-semibold mt-2">TikTok</p>
+                        </div>
+                        <div class="text-4xl">🔥</div>
+                    </div>
+                    <div class="mt-auto pt-8 flex items-baseline gap-x-1 text-violet-400 text-sm font-medium">
+                        9.4× return
+                    </div>
+                    <div class="text-xs text-zinc-400 mt-1">€6,210 commissions • 620K reach</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2️⃣ MIDDLE BLOCK: DRIVERS -->
+        <section class="mt-16">
+            <h2 class="section-header text-3xl font-semibold tracking-[-0.5px] mb-6">What’s driving your results</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Driver 1: Performance by Platform -->
+                <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-3xl p-6">
+                    <div class="flex justify-between mb-6">
+                        <h3 class="font-semibold text-lg">Performance by Platform</h3>
+                        <span class="text-xs px-3 py-1 bg-white/10 rounded-3xl text-zinc-400">Reach • Conversions • Commissions</span>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- Instagram -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 bg-gradient-to-br from-pink-500 to-yellow-500 rounded-2xl flex items-center justify-center text-white text-xl flex-shrink-0">📸</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="font-medium">Instagram</span>
+                                    <span class="font-mono text-emerald-400">€4,320</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-zinc-400">
+                                    <span>450K reach • 180 conversions</span>
+                                    <span class="font-medium">4.1% conv. rate</span>
+                                </div>
+                                <div class="mt-2 h-1.5 bg-white/10 rounded-3xl">
+                                    <div class="h-1.5 w-3/4 bg-gradient-to-r from-pink-400 to-yellow-400 rounded-3xl"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- TikTok -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-violet-500 rounded-2xl flex items-center justify-center text-white text-xl flex-shrink-0">🎵</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="font-medium">TikTok</span>
+                                    <span class="font-mono text-emerald-400">€6,210</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-zinc-400">
+                                    <span>620K reach • 220 conversions</span>
+                                    <span class="font-medium">5.8% conv. rate</span>
+                                </div>
+                                <div class="mt-2 h-1.5 bg-white/10 rounded-3xl">
+                                    <div class="h-1.5 w-[88%] bg-gradient-to-r from-cyan-400 to-violet-400 rounded-3xl"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- YouTube -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-9 h-9 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center text-white text-xl flex-shrink-0">📺</div>
+                            <div class="flex-1">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="font-medium">YouTube</span>
+                                    <span class="font-mono text-emerald-400">€1,920</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-zinc-400">
+                                    <span>175K reach • 123 conversions</span>
+                                    <span class="font-medium">4.9% conv. rate</span>
+                                </div>
+                                <div class="mt-2 h-1.5 bg-white/10 rounded-3xl">
+                                    <div class="h-1.5 w-1/2 bg-gradient-to-r from-red-400 to-orange-400 rounded-3xl"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Driver 2: Performance by Product -->
+                <div class="lg:col-span-4 bg-white/5 border border-white/10 rounded-3xl p-6">
+                    <h3 class="font-semibold text-lg mb-6">Performance by Product</h3>
+                    
+                    <div class="space-y-5">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-x-3">
+                                <span class="font-mono bg-amber-300 text-zinc-950 text-xs w-6 h-6 rounded-2xl flex items-center justify-center">A</span>
+                                <div>
+                                    <p class="font-medium">Product A — €50</p>
+                                    <p class="text-xs text-zinc-400">15% commission = €7.50/sale</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-semibold text-lg">€2,100</p>
+                                <p class="text-emerald-400 text-sm">280 sales</p>
+                            </div>
+                            <div class="text-emerald-400 font-medium text-sm">4.2× ROI</div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-x-3">
+                                <span class="font-mono bg-blue-300 text-zinc-950 text-xs w-6 h-6 rounded-2xl flex items-center justify-center">B</span>
+                                <div>
+                                    <p class="font-medium">Product B — €120</p>
+                                    <p class="text-xs text-zinc-400">15% commission = €18/sale</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-semibold text-lg">€5,040</p>
+                                <p class="text-emerald-400 text-sm">280 sales</p>
+                            </div>
+                            <div class="text-emerald-400 font-medium text-sm">7.1× ROI</div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-x-3">
+                                <span class="font-mono bg-purple-300 text-zinc-950 text-xs w-6 h-6 rounded-2xl flex items-center justify-center">C</span>
+                                <div>
+                                    <p class="font-medium">Product C — €80</p>
+                                    <p class="text-xs text-zinc-400">15% commission = €12/sale</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-semibold text-lg">€5,310</p>
+                                <p class="text-emerald-400 text-sm">443 sales</p>
+                            </div>
+                            <div class="text-emerald-400 font-medium text-sm">8.3× ROI</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Driver 3: Sales Funnel + Engagement -->
+                <div class="lg:col-span-3 bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col">
+                    <h3 class="font-semibold text-lg mb-4">Sales Funnel</h3>
+                    
+                    <div class="flex-1 flex flex-col justify-between text-sm">
+                        <div class="flex justify-between py-3 border-b border-white/10">
+                            <span class="text-zinc-400">Impressions</span>
+                            <span class="font-medium">1.24M</span>
+                        </div>
+                        <div class="flex justify-between py-3 border-b border-white/10">
+                            <span class="text-zinc-400">Clicks / Link taps</span>
+                            <span class="font-medium">38,200</span>
+                        </div>
+                        <div class="flex justify-between py-3 border-b border-white/10">
+                            <span class="text-zinc-400">Add-to-cart / Sign-ups</span>
+                            <span class="font-medium">2,410</span>
+                        </div>
+                        <div class="flex justify-between py-3 border-b border-white/10 bg-emerald-400/10 rounded-2xl px-3 -mx-3">
+                            <span class="font-semibold text-emerald-400">Conversions</span>
+                            <span class="font-semibold text-emerald-400">523</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xs uppercase font-medium mb-3">Engagement by platform</h4>
+                        <div class="flex gap-2 text-xs">
+                            <div class="flex-1 bg-white/10 rounded-3xl px-4 py-3 text-center">
+                                📸<br><span class="font-medium">9.4%</span>
+                            </div>
+                            <div class="flex-1 bg-gradient-to-br from-cyan-400 to-violet-500 text-zinc-950 rounded-3xl px-4 py-3 text-center font-semibold">
+                                🎵<br>11.8%
+                            </div>
+                            <div class="flex-1 bg-white/10 rounded-3xl px-4 py-3 text-center">
+                                📺<br><span class="font-medium">6.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3️⃣ BOTTOM BLOCK: OPERATIONAL DETAILS -->
+        <section class="mt-16">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="section-header text-3xl font-semibold tracking-[-0.5px]">Operational details</h2>
+                <div onclick="exportCSV()" class="cursor-pointer text-sm flex items-center gap-x-2 px-5 h-9 bg-white/10 hover:bg-white/20 rounded-3xl">
+                    📤 Export CSV
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                
+                <!-- Products Table -->
+                <div class="xl:col-span-5 bg-white/5 border border-white/10 rounded-3xl p-6">
+                    <h3 class="font-semibold mb-4 flex items-center gap-x-2">
+                        🛒 Products
+                        <span class="text-xs px-3 py-px bg-white/10 rounded-3xl">15% commission on all</span>
+                    </h3>
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-white/10 text-zinc-400 text-xs">
+                                <th class="text-left pb-3 font-normal">Product</th>
+                                <th class="text-right pb-3 font-normal">Price</th>
+                                <th class="text-right pb-3 font-normal">Sales</th>
+                                <th class="text-right pb-3 font-normal">Commissions</th>
+                                <th class="text-right pb-3 font-normal">Conv. rate</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10">
+                            <tr>
+                                <td class="py-4 flex items-center gap-x-2">
+                                    <span class="font-mono bg-amber-300 text-zinc-950 w-5 h-5 rounded-2xl flex items-center justify-center text-xs">A</span>
+                                    Product A
+                                </td>
+                                <td class="text-right font-medium">€50</td>
+                                <td class="text-right font-medium">280</td>
+                                <td class="text-right font-medium text-emerald-400">€2,100</td>
+                                <td class="text-right text-emerald-400">4.8%</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 flex items-center gap-x-2">
+                                    <span class="font-mono bg-blue-300 text-zinc-950 w-5 h-5 rounded-2xl flex items-center justify-center text-xs">B</span>
+                                    Product B
+                                </td>
+                                <td class="text-right font-medium">€120</td>
+                                <td class="text-right font-medium">280</td>
+                                <td class="text-right font-medium text-emerald-400">€5,040</td>
+                                <td class="text-right text-emerald-400">7.9%</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 flex items-center gap-x-2">
+                                    <span class="font-mono bg-purple-300 text-zinc-950 w-5 h-5 rounded-2xl flex items-center justify-center text-xs">C</span>
+                                    Product C
+                                </td>
+                                <td class="text-right font-medium">€80</td>
+                                <td class="text-right font-medium">443</td>
+                                <td class="text-right font-medium text-emerald-400">€5,310</td>
+                                <td class="text-right text-emerald-400">6.1%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Platforms Table -->
+                <div class="xl:col-span-4 bg-white/5 border border-white/10 rounded-3xl p-6">
+                    <h3 class="font-semibold mb-4">📱 Platforms</h3>
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-white/10 text-zinc-400 text-xs">
+                                <th class="text-left pb-3 font-normal">Platform</th>
+                                <th class="text-right pb-3 font-normal">Reach</th>
+                                <th class="text-right pb-3 font-normal">Conversions</th>
+                                <th class="text-right pb-3 font-normal">Commissions</th>
+                                <th class="text-right pb-3 font-normal">ROI</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10">
+                            <tr>
+                                <td class="py-4 flex items-center gap-x-2">
+                                    📸 Instagram
+                                </td>
+                                <td class="text-right">450K</td>
+                                <td class="text-right">180</td>
+                                <td class="text-right text-emerald-400">€4,320</td>
+                                <td class="text-right">6.8×</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 flex items-center gap-x-2">
+                                    🎵 TikTok
+                                </td>
+                                <td class="text-right">620K</td>
+                                <td class="text-right">220</td>
+                                <td class="text-right text-emerald-400">€6,210</td>
+                                <td class="text-right">9.4×</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 flex items-center gap-x-2">
+                                    📺 YouTube
+                                </td>
+                                <td class="text-right">175K</td>
+                                <td class="text-right">123</td>
+                                <td class="text-right text-emerald-400">€1,920</td>
+                                <td class="text-right">4.3×</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Recent Campaigns + Alerts -->
+                <div class="xl:col-span-3 space-y-6">
+                    
+                    <!-- Alerts -->
+                    <div class="bg-amber-400/10 border border-amber-400/30 rounded-3xl p-6">
+                        <h4 class="uppercase text-amber-400 text-xs font-medium mb-2 flex items-center gap-x-1">🚨 Live alerts</h4>
+                        <div class="text-sm space-y-3">
+                            <div class="flex items-start gap-x-2">
+                                <span class="text-amber-400">↑</span>
+                                <div>
+                                    <p>TikTok conversion spiked +42% in the last 24h</p>
+                                    <p class="text-xs text-zinc-400">Product B • Reel campaign</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-x-2">
+                                <span class="text-red-400">↓</span>
+                                <div>
+                                    <p>Instagram engagement dropped 18% on Product C stories</p>
+                                    <p class="text-xs text-zinc-400">Consider new creative</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent campaigns list -->
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+                        <h4 class="font-semibold mb-4">Recent campaigns</h4>
+                        <div class="space-y-4 text-sm">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="font-medium">Spring Glow • Product B</p>
+                                    <p class="text-xs text-zinc-400">TikTok • Mar 22 – Apr 01</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-emerald-400 font-medium">€3,840</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="font-medium">Mini Vlog Series • Product C</p>
+                                    <p class="text-xs text-zinc-400">YouTube • Mar 18 – Mar 28</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-emerald-400 font-medium">€1,920</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="font-medium">Story Takeover • All products</p>
+                                    <p class="text-xs text-zinc-400">Instagram • Mar 15</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-emerald-400 font-medium">€890</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center text-zinc-500 text-xs py-8 border-t border-white/10">
+        Built as a complete, mobile-first, responsive Tailwind CSS v4 dashboard • Only HTML + Tailwind • Ready to connect with your affiliate tracking tools
+    </footer>
+
+    <script>
+        /**
+         * Tailwind CSS v4 initialization
+         */
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        configUser: userConfig,
+                        theme: {
+                            extend: {
+                                fontFamily: {
+                                    sans: ['Inter', 'system_ui', 'sans-serif'],
+                                }
+                            }
+                        }
+                    }
+                },
+                theme: {
+                    extend: {},
+                },
+            }
+        }
+        
+        /**
+         * Main initialization
+         */
+        function initializeDashboard() {
+            // Tailwind
+            const config = initializeTailwind()
+            document.documentElement.setAttribute('data-tailwind-config', JSON.stringify(config))
+            
+            // Current date
+            const dateEl = document.getElementById('current-date')
+            if (dateEl) {
+                const today = new Date()
+                const options = { year: 'numeric', month: 'long', day: 'numeric' }
+                dateEl.textContent = `📆 ${today.toLocaleDateString('en-US', options)}`
+            }
+            
+            console.log('%c✅ Influencer Dashboard ready! Fully responsive, semantic HTML + Tailwind v4.', 'color:#00d4ff; font-family:monospace;')
+        }
+        
+        /**
+         * Mobile menu toggle
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            menu.classList.toggle('hidden')
+        }
+        
+        /**
+         * Tab switching (demo)
+         */
+        function switchTab(n) {
+            // Remove active from all
+            document.querySelectorAll('.tab-link').forEach(el => el.classList.remove('active', 'text-white'))
+            document.querySelectorAll('.tab-link-mobile').forEach(el => el.classList.remove('bg-white/10'))
+            
+            // Add active to selected
+            const activeTab = document.getElementById('tab-' + n)
+            if (activeTab) activeTab.classList.add('active', 'text-white')
+            
+            // Mobile
+            const mobileTabs = document.querySelectorAll('.tab-link-mobile')
+            if (mobileTabs[n]) mobileTabs[n].classList.add('bg-white/10')
+            
+            // Close mobile menu
+            const menu = document.getElementById('mobile-menu')
+            if (!menu.classList.contains('hidden')) menu.classList.add('hidden')
+            
+            console.log('📌 Switched to tab:', ['Overview', 'Platforms', 'Products', 'Campaigns'][n])
+        }
+        
+        /**
+         * Demo CSV export
+         */
+        function exportCSV() {
+            const csvContent = `Platform,Reach,Conversions,Commissions\nInstagram,450000,180,4320\nTikTok,620000,220,6210\nYouTube,175000,123,1920\n\nProduct,Sales,Commissions\nA,280,2100\nB,280,5040\nC,443,5310`
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+            const link = document.createElement('a')
+            const url = URL.createObjectURL(blob)
+            link.setAttribute('href', url)
+            link.setAttribute('download', 'alex-rivera-dashboard-export.csv')
+            link.style.visibility = 'hidden'
+            document.body.appendChild(link)
+            link.click()
+            document.body.removeChild(link)
+            alert('✅ CSV exported! (demo file)')
+        }
+        
+        // Launch everything
+        window.onload = initializeDashboard
+    </script>
+</body>
+</html>
